@@ -1,19 +1,26 @@
-# Real Estate Website - Benoni & Boksburg
+# 🏡 Real Estate Connect - Benoni & Boksburg
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/real-estate-connect)
+
+**Live Website:** https://realestateconnect.co
+
+Professional real estate website for buying and selling properties in Benoni and Boksburg, South Africa.
 
 A professional real estate website built for generating leads and helping buyers find properties in Benoni and Boksburg, South Africa.
 
 ## ✨ Features
 
 ### 🏠 Core Features
-- **Suburb Comparison** - Compare Benoni vs Boksburg (schools, shopping, amenities, demographics)
-- **Interactive Map** - Explore neighborhoods with Google Maps integration
-- **Market Trends** - Real-time property market data and insights
-- **Affordability Calculator** - Help buyers understand their budget
-- **Buying Progress Tracker** - Track clients through each step of the buying process
-- **Contact Form** - WhatsApp integration for instant lead notifications
+- **Contact Form** - WhatsApp integration for instant lead notifications to 082 314 6558
+- **Affordability Calculator** - Help buyers understand their budget with bond calculations
+- **Buying Process Guide** - Step-by-step journey from consultation to keys
+- **Interactive Suburb Map** - 12 suburbs (6 Benoni + 6 Boksburg) with schools, amenities & market data
+- **Property Listings** - Add/edit/delete properties with image upload (agent-only, password: agent2024)
+- **Selling Section** - Expandable information for sellers with process guide
+- **Selling Progress Tracker** - Track sellers through valuation to transfer (password protected)
+- **Buying Progress Tracker** - Track buyers through each step with automated WhatsApp notifications
 - **Service Rating** - Collect feedback after successful transactions
-- **Buying Process Guide** - Educational content for first-time buyers
-- **Selling Section** - Information for sellers with required documents
+- **Automated Notifications** - Both agent and client get WhatsApp alerts when progress is updated
 
 ### 🎨 Design
 - **Modern Black & Grey Color Scheme** - Professional minimalist design
@@ -59,23 +66,38 @@ A professional real estate website built for generating leads and helping buyers
    http://localhost:5173
    ```
 
-## 📦 Deployment
+## 📦 Deployment to realestateconnect.co
 
-### Deploy to Vercel (Recommended - 2 minutes)
+### Quick Deploy with Vercel + GitHub (10 minutes total)
 
-1. **Install Vercel CLI**:
-   ```bash
-   npm install -g vercel
-   ```
+#### Step 1: Push to GitHub (3 minutes)
+```bash
+git init
+git add .
+git commit -m "Initial deployment"
+git remote add origin https://github.com/YOUR_USERNAME/real-estate-connect.git
+git push -u origin main
+```
 
-2. **Deploy**:
-   ```bash
-   vercel
-   ```
+#### Step 2: Deploy to Vercel (3 minutes)
+1. Go to https://vercel.com (sign up with GitHub)
+2. Click "Add New..." → "Project"
+3. Import your `real-estate-connect` repository
+4. Click "Deploy" (all settings auto-detected)
+5. Wait 2-3 minutes - your site is live!
 
-3. **Follow prompts** - Your site will be live!
+#### Step 3: Add Custom Domain (5 minutes)
+1. In Vercel: Settings → Domains → Add `realestateconnect.co`
+2. At your domain registrar, add DNS records:
+   - **A Record:** `@` → `76.76.21.21`
+   - **CNAME:** `www` → `cname.vercel-dns.com`
+3. Wait 5-60 minutes for DNS propagation
+4. Your site is live at https://realestateconnect.co 🎉
 
-See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for complete deployment instructions.
+**📚 Detailed Guides:**
+- [VERCEL_DEPLOYMENT_GUIDE.md](./VERCEL_DEPLOYMENT_GUIDE.md) - Complete deployment walkthrough
+- [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) - Pre-flight checklist
+- [NOTIFICATION_SYSTEM.md](./NOTIFICATION_SYSTEM.md) - How notifications work
 
 ## 🌐 Setting Up Your Domain
 

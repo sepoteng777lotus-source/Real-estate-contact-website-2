@@ -23,6 +23,18 @@ export function BuyerContactForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Store client phone number for progress notifications
+    if (formData.phone) {
+      // Format phone number to international format
+      let phoneNumber = formData.phone.replace(/\s/g, '');
+      if (phoneNumber.startsWith('0')) {
+        phoneNumber = '27' + phoneNumber.substring(1);
+      } else if (!phoneNumber.startsWith('27')) {
+        phoneNumber = '27' + phoneNumber;
+      }
+      localStorage.setItem('clientPhone', phoneNumber);
+    }
+    
     // Create WhatsApp message
     const message = `🏡 NEW BUYER INQUIRY
 

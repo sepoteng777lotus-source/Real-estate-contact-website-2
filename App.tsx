@@ -1,28 +1,16 @@
-import { lazy, Suspense } from 'react';
 import { BuyerContactForm } from './components/BuyerContactForm';
 import { AffordabilityCalculator } from './components/AffordabilityCalculator';
 import { BuyingProcess } from './components/BuyingProcess';
 import { SellingSection } from './components/SellingSection';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import { Toaster } from './components/ui/sonner';
-import { Home, Phone, MapPin, Loader2 } from 'lucide-react';
+import { Home, Phone, MapPin } from 'lucide-react';
 import { Button } from './components/ui/button';
-
-// Lazy load heavy components
-const SuburbComparison = lazy(() => import('./components/SuburbComparison').then(m => ({ default: m.SuburbComparison })));
-const InteractiveMap = lazy(() => import('./components/InteractiveMap').then(m => ({ default: m.InteractiveMap })));
-const MarketTrends = lazy(() => import('./components/MarketTrends').then(m => ({ default: m.MarketTrends })));
-const BuyingProgressTracker = lazy(() => import('./components/BuyingProgressTracker').then(m => ({ default: m.BuyingProgressTracker })));
-const ServiceRating = lazy(() => import('./components/ServiceRating').then(m => ({ default: m.ServiceRating })));
-
-// Loading component
-function SectionLoader() {
-  return (
-    <div className="flex items-center justify-center py-20">
-      <Loader2 className="h-8 w-8 animate-spin text-white" />
-    </div>
-  );
-}
+import { InteractiveMap } from './components/InteractiveMap';
+import { BuyingProgressTracker } from './components/BuyingProgressTracker';
+import { SellingProgressTracker } from './components/SellingProgressTracker';
+import { ServiceRating } from './components/ServiceRating';
+import { PropertyListings } from './components/PropertyListings';
 
 export default function App() {
   const handleWhatsAppContact = () => {
@@ -97,27 +85,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Suburb Comparison Section */}
-      <section className="py-20 px-4 bg-background">
-        <Suspense fallback={<SectionLoader />}>
-          <SuburbComparison />
-        </Suspense>
-      </section>
-
-      {/* Interactive Map Section */}
-      <section className="py-20 px-4 bg-background border-t border-border">
-        <Suspense fallback={<SectionLoader />}>
-          <InteractiveMap />
-        </Suspense>
-      </section>
-
-      {/* Market Trends Section */}
-      <section className="py-20 px-4 bg-background border-t border-border">
-        <Suspense fallback={<SectionLoader />}>
-          <MarketTrends />
-        </Suspense>
-      </section>
-
       {/* Contact Form Section */}
       <section id="contact-form" className="py-20 px-4 bg-background border-t border-border">
         <BuyerContactForm />
@@ -128,16 +95,19 @@ export default function App() {
         <AffordabilityCalculator />
       </section>
 
-      {/* Buying Progress Tracker */}
-      <section className="py-20 px-4 bg-background border-t border-border">
-        <Suspense fallback={<SectionLoader />}>
-          <BuyingProgressTracker />
-        </Suspense>
-      </section>
-
       {/* Buying Process Section */}
       <section className="py-20 px-4 bg-background border-t border-border">
         <BuyingProcess />
+      </section>
+
+      {/* Interactive Map Section */}
+      <section className="py-20 px-4 bg-background border-t border-border">
+        <InteractiveMap />
+      </section>
+
+      {/* Property Listings Section */}
+      <section className="py-20 px-4 bg-background border-t border-border">
+        <PropertyListings />
       </section>
 
       {/* Selling Section */}
@@ -145,11 +115,19 @@ export default function App() {
         <SellingSection />
       </section>
 
+      {/* Selling Progress Tracker */}
+      <section className="py-20 px-4 bg-background border-t border-border">
+        <SellingProgressTracker />
+      </section>
+
+      {/* Buying Progress Tracker */}
+      <section className="py-20 px-4 bg-background border-t border-border">
+        <BuyingProgressTracker />
+      </section>
+
       {/* Service Rating Section */}
       <section className="py-20 px-4 bg-background border-t border-border">
-        <Suspense fallback={<SectionLoader />}>
-          <ServiceRating />
-        </Suspense>
+        <ServiceRating />
       </section>
 
       {/* Footer */}

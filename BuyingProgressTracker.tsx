@@ -4,7 +4,9 @@ import { Button } from './ui/button';
 import { Checkbox } from './ui/checkbox';
 import { Progress } from './ui/progress';
 import { Badge } from './ui/badge';
-import { CheckCircle2, Circle, Clock, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Circle, Clock, AlertCircle, Lock } from 'lucide-react';
+import { Input } from './ui/input';
+import { AgentReminder } from './AgentReminder';
 
 interface Step {
   id: string;
@@ -19,6 +21,12 @@ interface Step {
 }
 
 export function BuyingProgressTracker() {
+  const [isAgentMode, setIsAgentMode] = useState(() => {
+    return localStorage.getItem('isAgentLoggedIn') === 'true';
+  });
+  const [password, setPassword] = useState('');
+  const [showPasswordInput, setShowPasswordInput] = useState(false);
+
   const [steps, setSteps] = useState<Step[]>([
     {
       id: 'consultation',
@@ -88,7 +96,52 @@ export function BuyingProgressTracker() {
     }
   ]);
 
+  const handleLogin = () => {
+    if (password === 'agent2024') {
+      setIsAgentMode(true);
+      localStorage.setItem('isAgentLoggedIn', 'true');
+      setShowPasswordInput(false);
+      setPassword('');
+    } else {
+      alert('Incorrect password');
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAgentMode(false);
+    localStorage.setItem('isAgentLoggedIn', 'false');
+  };
+
+  const sendProgressNotification = (stepTitle: string, taskTitle: string, isCompleted: boolean) => {
+    const agentPhone = '27823146558';
+    const clientPhone = localStorage.getItem('clientPhone') || '';
+    
+    const status = isCompleted ? 'completed' : 'updated';
+    const message = encodeURIComponent(
+      `🏡 Buying Journey Update!\n\nStep: ${stepTitle}\nTask: ${taskTitle}\nStatus: ${status}\n\nYour agent will contact you with more details.`
+    );
+    
+    // Send notification to agent
+    window.open(`https://wa.me/${agentPhone}?text=${encodeURIComponent(`Agent Update: Task "${taskTitle}" in "${stepTitle}" was marked as ${status}`)}`, '_blank');
+    
+    // Send notification to client if phone number is available
+    if (clientPhone) {
+      setTimeout(() => {
+        window.open(`https://wa.me/${clientPhone}?text=${message}`, '_blank');
+      }, 1000);
+    }
+  };
+
   const toggleTask = (stepId: string, taskId: string) => {
+    if (!isAgentMode) {
+      alert('Agent login required to update progress');
+      return;
+    }
+    
+    // Find the task and step before updating
+    const currentStep = steps.find(step => step.id === stepId);
+    const currentTask = currentStep?.tasks.find(task => task.id === taskId);
+    
     setSteps(steps.map(step => {
       if (step.id === stepId) {
         return {
@@ -100,6 +153,11 @@ export function BuyingProgressTracker() {
       }
       return step;
     }));
+    
+    // Send notifications
+    if (currentStep && currentTask) {
+      sendProgressNotification(currentStep.title, currentTask.title, !currentTask.completed);
+    }
   };
 
   const totalTasks = steps.reduce((acc, step) => acc + step.tasks.length, 0);
@@ -118,6 +176,8 @@ export function BuyingProgressTracker() {
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-8">
+      <AgentReminder type="buying" />
+      
       <div className="text-center space-y-3">
         <div className="flex items-center justify-center gap-3 mb-4">
           <div className="p-3 bg-card rounded-lg">
@@ -128,6 +188,51 @@ export function BuyingProgressTracker() {
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
           Track your progress and stay informed every step of the way
         </p>
+        
+        {/* Agent Login/Logout */}
+        <div className="flex justify-center gap-2 mt-4">
+          {!isAgentMode ? (
+            <>
+              {!showPasswordInput ? (
+                <Button
+                  onClick={() => setShowPasswordInput(true)}
+                  variant="outline"
+                  size="sm"
+                  className="bg-card text-white border-border hover:bg-card/80"
+                >
+                  <Lock className="mr-2 h-4 w-4" />
+                  Agent Login
+                </Button>
+              ) : (
+                <div className="flex gap-2">
+                  <Input
+                    type="password"
+                    placeholder="Enter password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
+                    className="max-w-xs bg-card text-white border-border"
+                  />
+                  <Button onClick={handleLogin} size="sm" className="bg-white text-black hover:bg-white/90">
+                    Login
+                  </Button>
+                  <Button onClick={() => setShowPasswordInput(false)} size="sm" variant="outline" className="bg-card text-white border-border hover:bg-card/80">
+                    Cancel
+                  </Button>
+                </div>
+              )}
+            </>
+          ) : (
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              size="sm"
+              className="bg-card text-white border-border hover:bg-card/80"
+            >
+              Agent Logout
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Overall Progress */}
